@@ -2,10 +2,8 @@ package main
 
 import (
 	"fmt"
-	"maps"
 	"slices"
 	"strconv"
-	"strings"
 
 	"advent-of-code/2026/util"
 )
@@ -15,20 +13,18 @@ func main() {
 }
 
 func solve() {
-	input := util.ReadInput()
-
 	ids := make(map[int]int)
 
-	for line := range strings.Lines(string(input)) {
+	for line := range util.ReadInputLineByLine() {
 		if line != "" {
-			id, _ := strconv.Atoi(strings.TrimSpace(line))
+			id, _ := strconv.Atoi(line)
 			ids[id]++
 		}
 	}
 
 	entries := make([][2]int, 0, len(ids))
 
-	for k, v := range maps.All(ids) {
+	for k, v := range ids {
 		entries = append(entries, [2]int{k, v})
 	}
 
