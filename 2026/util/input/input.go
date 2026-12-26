@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 )
 
 func InputLines(suf ...string) iter.Seq[string] {
@@ -63,6 +64,20 @@ func ExampleInputAsSingleLineBytes(suf ...string) []byte {
 		s = suf[0]
 	}
 	return inputAsSingleLineBytes("./input-ex" + s + ".txt")
+}
+
+func InputAsSingleLine(suf ...string) string {
+	return inputAsSingleLine("input.txt")
+}
+
+func ExampleInputAsSingleLine(suf ...string) string {
+	var s string
+	if len(suf) == 0 {
+		s = ""
+	} else {
+		s = suf[0]
+	}
+	return inputAsSingleLine("./input-ex" + s + ".txt")
 }
 
 func readFile(path string) []byte {
@@ -126,4 +141,13 @@ func inputAsSingleLineBytes(path string) []byte {
 	}
 
 	return r
+}
+
+func inputAsSingleLine(path string) string {
+	r := strings.Builder{}
+	for line := range inputLines(path) {
+		r.WriteString(line)
+	}
+
+	return r.String()
 }
