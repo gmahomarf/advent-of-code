@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strconv"
 
-	"advent-of-code/2026/util"
+	"advent-of-code/2026/util/input"
 )
 
 func main() {
@@ -15,7 +15,7 @@ func main() {
 func solve() {
 	ids := make(map[int]int)
 
-	for line := range util.ReadInputLineByLine() {
+	for line := range input.InputLines() {
 		if line != "" {
 			id, _ := strconv.Atoi(line)
 			ids[id]++

@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"fmt"
 
-	"advent-of-code/2026/util"
+	"advent-of-code/2026/util/input"
 )
 
 func main() {
@@ -13,7 +13,7 @@ func main() {
 }
 
 func p1() {
-	input := util.ReadInput("3")
+	input := input.ReadInput("3")
 
 	grid := make([][]byte, 0, 20)
 
@@ -40,7 +40,7 @@ func p1() {
 }
 
 func p2() {
-	input := util.ReadInput("7")
+	input := input.ReadInput("7")
 
 	grid := make([][]byte, 0, 20)
 

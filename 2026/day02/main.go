@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"slices"
 
-	"advent-of-code/2026/util"
+	"advent-of-code/2026/util/input"
 )
 
 var roygbv = map[byte]int{
@@ -22,14 +22,14 @@ func main() {
 }
 
 func p1() {
-	input := util.ReadExampleInput()
+	input := input.ReadExampleInput()
 
 	fmt.Println(getDistance(input))
 
 }
 
 func p2() {
-	input := util.ReadInput()
+	input := input.ReadInput()
 
 	slices.SortFunc(input, func(a byte, b byte) int {
 		if a == 'r' {
