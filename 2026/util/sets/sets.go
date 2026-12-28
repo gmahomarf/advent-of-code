@@ -5,6 +5,28 @@ import (
 	"slices"
 )
 
+type SetItem[V comparable] interface {
+	GetId() V
+}
+
+type Set[V comparable] map[V]interface{}
+
+func (s Set[V]) Has(v V) bool {
+	_, ok := s[v]
+
+	return ok
+}
+
+func (s Set[V]) Add(v V) Set[V] {
+	s[v] = nil
+	return s
+}
+
+func (s Set[V]) Remove(v V) Set[V] {
+	delete(s, v)
+	return s
+}
+
 func Permutations[V any](set []V, size int) iter.Seq[[]V] {
 	return func(yield func([]V) bool) {
 		n := len(set)
